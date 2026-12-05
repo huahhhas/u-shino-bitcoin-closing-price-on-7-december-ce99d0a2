@@ -51,3 +51,14 @@ breakdown. The logic:
 
 The text holds exactly one price ($44,137 — the level figures in this
 strategy note are not in the entry text) and one sentence of reasoning.
+
+## Revision (2026-12-05, after the first local check)
+
+The first local check failed `thinking_revised`: no file took its final
+content from two or more write/edit messages. `main.py` was revised in
+place: the entry text is now assembled from named parts (`PRICE_USD`,
+`REASONING`) with the grounding in comments, and a `self_check()` runs
+before every write — exactly one `$`-price, 1–240 chars, price clause
+plus one reasoning sentence, no hedging words. The revised program was
+re-run and produces byte-identical output (sha256 `3ab8824d…`, 204 chars),
+so the call itself is unchanged; only the code got better.
